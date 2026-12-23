@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Pro | Concept Course Sales Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; }
+    html[lang="en"] body { font-family: 'Inter', sans-serif; }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .acc-item.open .acc-body { max-height: 400px; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); }
+    .acc-icon { transition: transform .25s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-20 md:pb-0">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <span class="text-xl font-black text-emerald-700">📊 Excel Pro</span>
+      <div class="flex items-center gap-3">
+        <button id="langBtn" class="border border-slate-300 hover:border-emerald-600 rounded-full px-4 py-1.5 font-bold text-sm transition">English</button>
+        <a href="#register" class="hidden sm:inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 rounded-full transition" data-i18n="cta_short"></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-500 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block bg-white/20 px-4 py-1 rounded-full text-sm font-bold mb-5" data-i18n="badge"></span>
+        <h1 class="text-4xl md:text-5xl font-black leading-tight mb-5" data-i18n="hero_title"></h1>
+        <p class="text-lg text-white/90 mb-8" data-i18n="hero_sub"></p>
+        <a href="#register" class="inline-block bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-8 py-4 rounded-full text-lg shadow-xl transition" data-i18n="cta"></a>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-3xl p-8 border border-white/20">
+        <p class="font-bold mb-4" data-i18n="countdown_title"></p>
+        <div id="countdown" class="grid grid-cols-4 gap-3 text-center" dir="ltr">
+          <div class="bg-white/15 rounded-2xl py-4"><div id="cd-d" class="text-4xl font-black">00</div><div class="text-sm" data-i18n="days"></div></div>
+          <div class="bg-white/15 rounded-2xl py-4"><div id="cd-h" class="text-4xl font-black">00</div><div class="text-sm" data-i18n="hours"></div></div>
+          <div class="bg-white/15 rounded-2xl py-4"><div id="cd-m" class="text-4xl font-black">00</div><div class="text-sm" data-i18n="minutes"></div></div>
+          <div class="bg-white/15 rounded-2xl py-4"><div id="cd-s" class="text-4xl font-black">00</div><div class="text-sm" data-i18n="seconds"></div></div>
+        </div>
+        <p class="text-sm text-white/80 mt-4" data-i18n="countdown_note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem / solution -->
+  <section class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-6">
+    <div class="bg-rose-50 border border-rose-100 rounded-3xl p-8">
+      <h2 class="text-2xl font-black text-rose-700 mb-4" data-i18n="problem_title"></h2>
+      <ul class="space-y-3" data-list="problems"></ul>
+    </div>
+    <div class="bg-emerald-50 border border-emerald-100 rounded-3xl p-8">
+      <h2 class="text-2xl font-black text-emerald-700 mb-4" data-i18n="solution_title"></h2>
+      <ul class="space-y-3" data-list="solutions"></ul>
+    </div>
+  </section>
+
+  <!-- What you will learn -->
+  <section class="bg-white py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-black text-center mb-12" data-i18n="learn_title"></h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-list="learn" data-style="cards"></div>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section class="max-w-3xl mx-auto px-4 py-20">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-10" data-i18n="curriculum_title"></h2>
+    <div id="curriculum" class="space-y-3"></div>
+  </section>
+
+  <!-- Instructor -->
+  <section class="bg-white py-20">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
+      <div class="w-40 h-40 rounded-full bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center text-6xl shrink-0">👨‍🏫</div>
+      <div>
+        <h2 class="text-3xl font-black mb-2" data-i18n="instructor_title"></h2>
+        <p class="text-emerald-700 font-bold mb-3" data-i18n="instructor_name"></p>
+        <p class="text-slate-600" data-i18n="instructor_bio"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="max-w-6xl mx-auto px-4 py-20">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-12" data-i18n="pricing_title"></h2>
+    <div id="plans" class="grid md:grid-cols-3 gap-6 items-center"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white py-20">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-black text-center mb-10" data-i18n="faq_title"></h2>
+      <div id="faq" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Registration -->
+  <section id="register" class="max-w-xl mx-auto px-4 py-20">
+    <div class="bg-white rounded-3xl shadow-xl p-8 border border-slate-100">
+      <h2 class="text-3xl font-black text-center mb-2" data-i18n="form_title"></h2>
+      <p class="text-center text-slate-500 mb-8" data-i18n="form_sub"></p>
+      <form id="regForm" class="space-y-4">
+        <input name="name" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" data-i18n-ph="ph_name" />
+        <input name="email" type="email" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" data-i18n-ph="ph_email" />
+        <input name="phone" type="tel" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" data-i18n-ph="ph_phone" />
+        <select name="plan" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" id="planSelect"></select>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-xl text-lg transition" data-i18n="submit"></button>
+        <p id="formMsg" class="text-center font-bold hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
+    <p class="text-white font-black text-lg mb-2">📊 Excel Pro</p>
+    <p>Concept project for portfolio • Designed &amp; built by Mustafa Issam</p>
+  </footer>
+
+  <!-- Sticky mobile CTA -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 p-3">
+    <a href="#register" class="block text-center bg-emerald-600 text-white font-black py-3 rounded-xl" data-i18n="cta"></a>
+  </div>
+
+  <script>
+    // ====== Edit these for a real client ======
+    const COUNTDOWN_DATE = '2027-01-31T23:59:00+02:00';   // offer end date
+    const FORM_ENDPOINT = '';  // paste your Formspree endpoint, e.g. 'https://formspree.io/f/abcdwxyz'
+    // ==========================================
+
+    const T = {
+      ar: {
+        cta_short: 'سجّل الآن', cta: 'احجز مكانك الآن', badge: 'دفعة يناير • أماكن محدودة',
+        hero_title: 'من الصفر للاحتراف في Excel خلال 30 يوم',
+        hero_sub: 'اتعلم المعادلات والجداول المحورية والداشبوردات اللي بيطلبها سوق العمل، بمشاريع عملية خطوة بخطوة.',
+        countdown_title: '⏳ الخصم بينتهي خلال:', days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية',
+        countdown_note: 'بعد انتهاء العداد السعر بيرجع للسعر الأصلي.',
+        problem_title: 'المشكلة 😩', solution_title: 'الحل ✅',
+        problems: ['بتقضي ساعات في شغل يدوي ممكن يخلص في دقايق', 'خايف من المعادلات وبتنسخ من الإنترنت', 'التقارير بتاعتك شكلها مش احترافي', 'وظايف كتير بتطلب Excel وإنت مش جاهز'],
+        solutions: ['معادلات وأتمتة توفرلك ساعات كل أسبوع', 'شرح بسيط بالعامية مع ملفات تدريب', 'داشبوردات وتقارير شكلها احترافي', 'شهادة إتمام ومشروع تحطه في الـ CV'],
+        learn_title: 'هتتعلم إيه؟',
+        learn: ['📐 المعادلات الأساسية والمتقدمة', '🔍 XLOOKUP و VLOOKUP', '📊 الجداول المحورية Pivot Tables', '📈 الرسوم البيانية', '🧹 تنظيف البيانات', '⚡ Power Query', '🖥️ بناء داشبورد كامل', '🤖 أتمتة بسيطة بالماكرو'],
+        curriculum_title: 'محتوى الكورس',
+        modules: [
+          ['الأساسيات', 'الواجهة، إدخال البيانات، التنسيق، أول معادلة.'],
+          ['المعادلات', 'SUM و IF و COUNTIF و SUMIFS و التعامل مع الأخطاء.'],
+          ['البحث والربط', 'XLOOKUP و VLOOKUP و INDEX/MATCH بأمثلة حقيقية.'],
+          ['تحليل البيانات', 'الفرز والفلترة والجداول المحورية.'],
+          ['الرسوم والداشبورد', 'رسوم بيانية وداشبورد تفاعلي لتقرير مبيعات.'],
+          ['الأتمتة', 'Power Query وماكرو بسيط يوفرلك الشغل المتكرر.'],
+        ],
+        instructor_title: 'المدرب', instructor_name: '[اسم المدرب] • خبير تحليل بيانات',
+        instructor_bio: 'مكان لنبذة المدرب: سنين الخبرة، الشركات اللي اشتغل معاها، وعدد الطلاب. (نص تجريبي لأغراض العرض)',
+        pricing_title: 'اختار الباقة المناسبة', popular: 'الأكثر طلبًا', choose: 'اختار الباقة',
+        plans: [
+          { name: 'أساسي', price: '499', old: '799', feats: ['الكورس كامل مسجل', 'ملفات التدريب', 'شهادة إتمام'] },
+          { name: 'احترافي', price: '899', old: '1499', feats: ['كل اللي في الأساسي', 'جروب أسئلة مع المدرب', 'مراجعة مشروعك النهائي', '3 لايفات شهرية'] },
+          { name: 'VIP', price: '1999', old: '2999', feats: ['كل اللي في الاحترافي', '4 جلسات خاصة 1:1', 'مساعدة في الـ CV'] },
+        ],
+        currency: 'ج.م',
+        faq_title: 'أسئلة شائعة',
+        faqs: [
+          ['محتاج خبرة قبل الكورس؟', 'لأ خالص، بنبدأ من الصفر.'],
+          ['الكورس لايف ولا مسجل؟', 'مسجل تتفرج عليه في أي وقت، ومعاه لايفات في الباقة الاحترافية.'],
+          ['هاخد شهادة؟', 'أيوه، شهادة إتمام بعد ما تخلص المشروع النهائي.'],
+          ['أنهي نسخة Excel محتاجها؟', 'Excel 2016 أو أحدث، أو Microsoft 365.'],
+          ['ينفع أسترد فلوسي؟', 'أيوه، ضمان استرداد خلال 7 أيام لو الكورس مش مناسب ليك.'],
+          ['إزاي أدفع؟', 'فودافون كاش، إنستاباي، أو كارت بنكي.'],
+        ],
+        form_title: 'احجز مكانك', form_sub: 'املا بياناتك وهنتواصل معاك خلال 24 ساعة.',
+        ph_name: 'الاسم بالكامل', ph_email: 'البريد الإلكتروني', ph_phone: 'رقم الموبايل',
+        submit: 'سجّلني دلوقتي', sending: 'جاري الإرسال...', ok: '✅ تم التسجيل! هنكلمك قريب.', err: '❌ حصلت مشكلة، حاول تاني.',
+        demo_ok: '✅ (وضع العرض) الفورم شغال، اربطه بـ Formspree عشان يستقبل التسجيلات.',
+        langBtn: 'English',
+      },
+      en: {
+        cta_short: 'Enroll now', cta: 'Reserve your seat', badge: 'January cohort • Limited seats',
+        hero_title: 'Excel from Zero to Pro in 30 Days',
+        hero_sub: 'Learn the formulas, pivot tables and dashboards employers ask for, through hands-on projects step by step.',
+        countdown_title: '⏳ Discount ends in:', days: 'Days', hours: 'Hours', minutes: 'Min', seconds: 'Sec',
+        countdown_note: 'When the timer ends, the price goes back to normal.',
+        problem_title: 'The problem 😩', solution_title: 'The solution ✅',
+        problems: ['You spend hours on manual work that could take minutes', 'Formulas scare you, so you copy them from the internet', 'Your reports don\'t look professional', 'Many jobs require Excel and you\'re not ready'],
+        solutions: ['Formulas and automation that save you hours every week', 'Simple explanations with practice files', 'Professional dashboards and reports', 'A certificate and a project for your CV'],
+        learn_title: 'What you will learn',
+        learn: ['📐 Basic and advanced formulas', '🔍 XLOOKUP and VLOOKUP', '📊 Pivot Tables', '📈 Charts', '🧹 Data cleaning', '⚡ Power Query', '🖥️ A complete dashboard', '🤖 Simple macro automation'],
+        curriculum_title: 'Curriculum',
+        modules: [
+          ['Foundations', 'Interface, data entry, formatting, your first formula.'],
+          ['Formulas', 'SUM, IF, COUNTIF, SUMIFS and handling errors.'],
+          ['Lookup & linking', 'XLOOKUP, VLOOKUP and INDEX/MATCH with real examples.'],
+          ['Data analysis', 'Sorting, filtering and pivot tables.'],
+          ['Charts & dashboards', 'Charts and an interactive sales dashboard.'],
+          ['Automation', 'Power Query and a simple macro to remove repetitive work.'],
+        ],
+        instructor_title: 'Your instructor', instructor_name: '[Instructor name] • Data analysis expert',
+        instructor_bio: 'Placeholder for the instructor bio: years of experience, companies and number of students. (Sample text for demo)',
+        pricing_title: 'Choose your plan', popular: 'Most popular', choose: 'Choose plan',
+        plans: [
+          { name: 'Basic', price: '499', old: '799', feats: ['Full recorded course', 'Practice files', 'Certificate'] },
+          { name: 'Pro', price: '899', old: '1499', feats: ['Everything in Basic', 'Q&A group with the instructor', 'Final project review', '3 live sessions monthly'] },
+          { name: 'VIP', price: '1999', old: '2999', feats: ['Everything in Pro', '4 private 1:1 sessions', 'CV help'] },
+        ],
+        currency: 'EGP',
+        faq_title: 'FAQ',
+        faqs: [
+          ['Do I need experience?', 'Not at all, we start from zero.'],
+          ['Is it live or recorded?', 'Recorded so you can watch anytime, plus live sessions in the Pro plan.'],
+          ['Will I get a certificate?', 'Yes, after you finish the final project.'],
+          ['Which Excel version do I need?', 'Excel 2016 or newer, or Microsoft 365.'],
+          ['Can I get a refund?', 'Yes, a 7-day money-back guarantee.'],
+          ['How can I pay?', 'Vodafone Cash, InstaPay or bank card.'],
+        ],
+        form_title: 'Reserve your seat', form_sub: 'Fill in your details and we will contact you within 24 hours.',
+        ph_name: 'Full name', ph_email: 'Email', ph_phone: 'Phone number',
+        submit: 'Register now', sending: 'Sending...', ok: '✅ You\'re registered! We\'ll contact you soon.', err: '❌ Something went wrong, please try again.',
+        demo_ok: '✅ (Demo mode) The form works. Connect it to Formspree to receive registrations.',
+        langBtn: 'العربية',
+      },
+    };
+
+    let lang = 'ar';
+    const $ = s => document.querySelector(s);
+
+    function toggleAcc(el) { el.closest('.acc-item').classList.toggle('open'); }
+    const accItem = (title, body, prefix) => `
+      <div class="acc-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <button type="button" onclick="toggleAcc(this)" class="w-full flex justify-between items-center gap-4 p-5 font-bold text-start">
+          <span>${prefix || ''}${title}</span><span class="acc-icon text-2xl text-emerald-600">+</span>
+        </button>
+        <div class="acc-body"><p class="px-5 pb-5 text-slate-600">${body}</p></div>
+      </div>`;
+
+    function render() {
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t[el.dataset.i18nPh]);
+      $('#langBtn').textContent = t.langBtn;
+
+      document.querySelectorAll('[data-list]').forEach(el => {
+        const items = t[el.dataset.list];
+        el.innerHTML = el.dataset.style === 'cards'
+          ? items.map(x => `<div class="bg-slate-50 rounded-2xl p-5 font-bold border border-slate-100">${x}</div>`).join('')
+          : items.map(x => `<li class="flex gap-2"><span>•</span><span>${x}</span></li>`).join('');
+      });
+
+      $('#curriculum').innerHTML = t.modules.map(([h, b], i) => accItem(h, b, (lang === 'ar' ? 'الوحدة ' : 'Module ') + (i + 1) + ': ')).join('');
+      $('#faq').innerHTML = t.faqs.map(([q, a]) => accItem(q, a)).join('');
+
+      $('#plans').innerHTML = t.plans.map((p, i) => {
+        const hot = i === 1;
+        return `<div class="rounded-3xl p-8 ${hot ? 'bg-emerald-700 text-white shadow-2xl md:scale-105' : 'bg-white border border-slate-200'} relative">
+          ${hot ? `<span class="absolute -top-3 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 bg-amber-400 text-slate-900 text-sm font-black px-4 py-1 rounded-full">${t.popular}</span>` : ''}
+          <h3 class="text-2xl font-black mb-3">${p.name}</h3>
+          <p class="mb-5"><span class="text-4xl font-black">${p.price}</span> ${t.currency} <span class="line-through opacity-60 ms-2">${p.old}</span></p>
+          <ul class="space-y-2 mb-8">${p.feats.map(f => `<li>✓ ${f}</li>`).join('')}</ul>
+          <a href="#register" onclick="document.getElementById('planSelect').value='${i}'" class="block text-center font-black py-3 rounded-xl ${hot ? 'bg-amber-400 text-slate-900 hover:bg-amber-300' : 'bg-emerald-600 text-white hover:bg-emerald-700'} transition">${t.choose}</a>
+        </div>`;
+      }).join('');
+
+      const current = $('#planSelect').value || '1';
+      $('#planSelect').innerHTML = t.plans.map((p, i) => `<option value="${i}">${p.name} - ${p.price} ${t.currency}</option>`).join('');
+      $('#planSelect').value = current;
+    }
+
+    $('#langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; render(); });
+
+    // Countdown
+    const end = new Date(COUNTDOWN_DATE).getTime();
+    const pad = n => String(Math.max(0, n)).padStart(2, '0');
+    function tick() {
+      const diff = Math.max(0, end - Date.now());
+      $('#cd-d').textContent = pad(Math.floor(diff / 86400000));
+      $('#cd-h').textContent = pad(Math.floor(diff / 3600000) % 24);
+      $('#cd-m').textContent = pad(Math.floor(diff / 60000) % 60);
+      $('#cd-s').textContent = pad(Math.floor(diff / 1000) % 60);
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Form
+    $('#regForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const t = T[lang], msg = $('#formMsg'), form = e.target;
+      const data = Object.fromEntries(new FormData(form));
+      data.plan = t.plans[data.plan].name;
+      msg.className = 'text-center font-bold text-slate-500'; msg.textContent = t.sending;
+      if (!FORM_ENDPOINT) {
+        setTimeout(() => { msg.className = 'text-center font-bold text-emerald-700'; msg.textContent = t.demo_ok; form.reset(); }, 600);
+        return;
+      }
+      try {
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error();
+        msg.className = 'text-center font-bold text-emerald-700'; msg.textContent = t.ok; form.reset();
+      } catch {
+        msg.className = 'text-center font-bold text-rose-600'; msg.textContent = t.err;
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
